@@ -1,0 +1,18 @@
+# Local database credentials
+/config/database.php
+
+# Uploaded media files
+/uploads/*
+!/uploads/.gitkeep
+
+# Temporary development files
+/generate_hash.php
+/test.php
+
+# Environment and editor files
+.env
+.env.*
+!.env.example
+.vscode/
+.DS_Store
+Thumbs.db

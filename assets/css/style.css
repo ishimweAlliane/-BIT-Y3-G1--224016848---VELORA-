@@ -1,0 +1,1065 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #101018;
+    color: #ffffff;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+    padding-bottom: 100px;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 245px;
+    background: #171721;
+    padding: 30px 22px;
+    position: fixed;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* VELORA LOGO */
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 55px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    animation: veloraFade 1.2s ease-in-out;
+}
+
+.logo span {
+    color: #a78bfa;
+    font-size: 34px;
+    display: inline-block;
+    animation: veloraFloat 3s ease-in-out infinite;
+    text-shadow: 0 0 12px rgba(167, 139, 250, 0.5);
+}
+
+/* Floating musical symbol */
+@keyframes veloraFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+        text-shadow: 0 0 10px rgba(167, 139, 250, 0.3);
+    }
+
+    50% {
+        transform: translateY(-6px) rotate(8deg);
+        text-shadow: 0 0 22px rgba(167, 139, 250, 0.8);
+    }
+}
+
+/* Elegant logo entrance */
+@keyframes veloraFade {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .logo,
+    .logo span {
+        animation: none;
+    }
+}
+
+.nav-section {
+    margin-bottom: 38px;
+}
+
+.nav-section h3 {
+    color: #77778a;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.nav-link {
+    display: block;
+    padding: 13px;
+    color: #aaaabd;
+    border-radius: 9px;
+    margin-bottom: 7px;
+    transition: 0.3s;
+}
+
+.nav-link span {
+    margin-right: 12px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #30274b;
+    color: #bba6ff;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    color: #77778a;
+    font-size: 12px;
+    line-height: 2;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    margin-left: 245px;
+    width: calc(100% - 245px);
+    padding: 30px 45px;
+}
+
+/* TOP BAR */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 55px;
+}
+
+.search-box {
+    background: #1d1d29;
+    padding: 13px 18px;
+    border-radius: 12px;
+    width: 390px;
+    display: flex;
+    gap: 12px;
+}
+
+.search-box input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    width: 100%;
+}
+
+.user-actions {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.login-btn {
+    color: #aaaabd;
+}
+
+.signup-btn,
+.primary-btn {
+    background: #9874ef;
+    color: white;
+    padding: 12px 23px;
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+/* WELCOME */
+
+.welcome-section {
+    background: linear-gradient(115deg, #33234f, #191b30);
+    border-radius: 20px;
+    padding: 55px;
+    margin-bottom: 55px;
+}
+
+.eyebrow {
+    color: #a78bfa;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 13px;
+}
+
+.welcome-section h1 {
+    font-size: 43px;
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.welcome-section h1 span {
+    color: #b79aff;
+}
+
+.welcome-text {
+    color: #c0bfd0;
+    line-height: 1.8;
+    max-width: 480px;
+    margin-bottom: 30px;
+}
+
+.primary-btn {
+    display: inline-block;
+}
+
+/* CONTENT SECTIONS */
+
+.content-section {
+    margin-bottom: 55px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-size: 24px;
+}
+
+.view-all {
+    color: #b79aff;
+    font-size: 13px;
+}
+
+/* MUSIC CARDS */
+
+.music-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.music-card {
+    background: #191923;
+    padding: 14px;
+    border-radius: 14px;
+    transition: 0.3s;
+}
+
+.music-card:hover {
+    transform: translateY(-5px);
+    background: #242432;
+}
+
+.album-art {
+    height: 165px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    font-size: 42px;
+    font-weight: 800;
+}
+
+.art-one {
+    background: linear-gradient(135deg, #7954b9, #e5a1c4);
+}
+
+.art-two {
+    background: linear-gradient(135deg, #252f64, #a28ee7);
+}
+
+.art-three {
+    background: linear-gradient(135deg, #a35d37, #e5bc79);
+}
+
+.art-four {
+    background: linear-gradient(135deg, #236b65, #83c7ad);
+}
+
+.album-art > span {
+    opacity: 0.65;
+}
+
+.card-play {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    background: #ffffff;
+    color: #20182f;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.music-card:hover .card-play {
+    opacity: 1;
+}
+
+.music-card h3 {
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.music-card p {
+    color: #89899b;
+    font-size: 12px;
+}
+
+/* ARTISTS */
+
+.artist-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.artist-card {
+    text-align: center;
+    background: #191923;
+    padding: 25px 12px;
+    border-radius: 14px;
+}
+
+.artist-avatar {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    margin: auto auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.avatar-one {
+    background: #684e99;
+}
+
+.avatar-two {
+    background: #426b80;
+}
+
+.avatar-three {
+    background: #9b6554;
+}
+
+.avatar-four {
+    background: #487d68;
+}
+
+.artist-card h3 {
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.artist-card p {
+    color: #89899b;
+    font-size: 12px;
+}
+
+/* RECENT SONGS */
+
+.recent-list {
+    background: #191923;
+    padding: 10px 20px;
+    border-radius: 14px;
+}
+
+.recent-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 15px 0;
+    border-bottom: 1px solid #30303b;
+}
+
+.recent-item:last-child {
+    border-bottom: none;
+}
+
+.small-art {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+
+.track-info {
+    flex: 1;
+}
+
+.track-info h4 {
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.track-info p,
+.recent-item > span {
+    color: #89899b;
+    font-size: 12px;
+}
+
+/* MUSIC PLAYER */
+
+.music-player {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 90px;
+    background: #1b1b27;
+    border-top: 1px solid #343442;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 35px;
+    z-index: 100;
+}
+
+.now-playing {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 30%;
+}
+
+.player-art {
+    width: 53px;
+    height: 53px;
+    border-radius: 8px;
+}
+
+.now-playing h4 {
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.now-playing p {
+    font-size: 11px;
+    color: #9999aa;
+}
+
+.player-controls {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 40%;
+}
+
+.player-controls button {
+    background: transparent;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.main-play {
+    background: #9874ef !important;
+    width: 37px;
+    height: 37px;
+    border-radius: 50%;
+}
+
+.progress-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    font-size: 10px;
+    color: #aaaabd;
+}
+
+.progress-bar {
+    height: 4px;
+    background: #454553;
+    flex: 1;
+    border-radius: 10px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #a78bfa;
+    border-radius: 10px;
+}
+
+.volume-control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 20%;
+    justify-content: flex-end;
+}
+
+.volume-control input {
+    width: 90px;
+    accent-color: #a78bfa;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+    .music-grid,
+    .artist-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sidebar {
+        width: 190px;
+    }
+
+    .main-content {
+        margin-left: 190px;
+        width: calc(100% - 190px);
+        padding: 25px;
+    }
+}
+
+@media (max-width: 650px) {
+    .sidebar {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px;
+    }
+
+    .topbar {
+        gap: 15px;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .welcome-section {
+        padding: 30px 22px;
+    }
+
+    .welcome-section h1 {
+        font-size: 30px;
+    }
+
+    .music-grid,
+    .artist-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .music-player {
+        padding: 12px;
+    }
+
+    .now-playing {
+        width: 45%;
+    }
+
+    .player-controls {
+        width: 50%;
+    }
+
+    .volume-control {
+        display: none;
+    }
+
+    .recent-item > span:first-of-type {
+        display: none;
+    }
+}
+/* ==============================
+   VELORA AUTHENTICATION PAGES
+============================== */
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    background: #101018;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 450px;
+    background: #171721;
+    padding: 40px;
+    border-radius: 18px;
+    border: 1px solid #292938;
+}
+
+.auth-logo {
+    display: block;
+    text-align: center;
+    font-size: 30px;
+    font-weight: 800;
+    color: #ffffff;
+    text-decoration: none;
+    margin-bottom: 25px;
+}
+
+.auth-logo span {
+    color: #9874ef;
+}
+
+.auth-container h1 {
+    color: #ffffff;
+    text-align: center;
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.auth-subtitle {
+    color: #aaa9b8;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: #ffffff;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #353545;
+    border-radius: 9px;
+    background: #101018;
+    color: #ffffff;
+    outline: none;
+    font-size: 14px;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #9874ef;
+}
+
+.form-group input::placeholder {
+    color: #777686;
+}
+
+.form-group select option {
+    background: #171721;
+}
+
+.artist-fields {
+    display: none;
+}
+
+.auth-button {
+    width: 100%;
+    padding: 14px;
+    background: #9874ef;
+    color: #ffffff;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.auth-button:hover {
+    background: #8059df;
+}
+
+.auth-footer {
+    color: #aaa9b8;
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+}
+
+.auth-footer a,
+.back-home {
+    color: #a78bfa;
+    text-decoration: none;
+}
+
+.auth-footer a:hover,
+.back-home:hover {
+    text-decoration: underline;
+}
+
+.back-home {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.message {
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.error-message {
+    background: #472329;
+    color: #ffb8c0;
+}
+
+.success-message {
+    background: #1e4032;
+    color: #a8edc5;
+}
+
+/* =================================
+   VELORA ARTIST DASHBOARD
+================================= */
+
+.artist-dashboard {
+    display: flex;
+    min-height: 100vh;
+    background: #101018;
+    color: #ffffff;
+}
+
+.artist-sidebar {
+    width: 250px;
+    background: #171721;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.artist-logo {
+    font-size: 28px;
+    font-weight: 800;
+    color: white;
+    text-decoration: none;
+    margin-bottom: 55px;
+}
+
+.artist-logo span {
+    color: #9874ef;
+}
+
+.sidebar-label {
+    font-size: 11px;
+    color: #777686;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.artist-sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.artist-sidebar nav a,
+.sidebar-bottom a {
+    padding: 13px;
+    color: #aaa9b8;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.artist-sidebar nav a:hover,
+.artist-sidebar nav a.active {
+    background: #29233c;
+    color: #b69bff;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.artist-main {
+    flex: 1;
+    padding: 35px;
+    min-width: 0;
+}
+
+.artist-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.artist-topbar h2 {
+    margin-top: 5px;
+}
+
+.artist-small-text {
+    color: #9874ef;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.artist-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #ffffff;
+}
+
+.artist-avatar {
+    width: 42px;
+    height: 42px;
+    background: #9874ef;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+.artist-welcome {
+    background: linear-gradient(120deg, #29203f, #191927);
+    padding: 35px;
+    border-radius: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.artist-welcome h1 {
+    font-size: 29px;
+    margin: 12px 0;
+}
+
+.artist-welcome p {
+    color: #aaa9b8;
+    line-height: 1.7;
+}
+
+.artist-upload-btn {
+    background: #9874ef;
+    color: white;
+    padding: 14px 20px;
+    border-radius: 9px;
+    text-decoration: none;
+    white-space: nowrap;
+    font-weight: 700;
+}
+
+.artist-upload-btn:hover {
+    background: #8059df;
+}
+
+.artist-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.artist-stat-card {
+    background: #171721;
+    padding: 25px;
+    border-radius: 14px;
+    border: 1px solid #292938;
+    min-width: 0;
+}
+
+.artist-stat-card span {
+    font-size: 25px;
+    color: #a78bfa;
+}
+
+.artist-stat-card p {
+    color: #aaa9b8;
+    margin: 15px 0 8px;
+}
+
+.artist-stat-card h2 {
+    font-size: 22px;
+    overflow-wrap: anywhere;
+}
+
+.artist-library {
+    background: #171721;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #292938;
+}
+
+.artist-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.artist-section-heading p {
+    color: #aaa9b8;
+    margin-top: 7px;
+}
+
+.artist-section-heading a {
+    color: #a78bfa;
+    text-decoration: none;
+}
+
+.artist-table {
+    overflow-x: auto;
+}
+
+.artist-table table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.artist-table th {
+    color: #777686;
+    font-size: 11px;
+    padding: 15px;
+}
+
+.artist-table td {
+    padding: 18px 15px;
+    border-top: 1px solid #292938;
+    color: #dddce8;
+}
+
+.empty-songs {
+    text-align: center;
+    color: #aaa9b8;
+    padding: 35px !important;
+}
+
+@media (max-width: 850px) {
+
+    .artist-sidebar {
+        width: 190px;
+    }
+
+    .artist-main {
+        padding: 20px;
+    }
+
+    .artist-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .artist-welcome {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .artist-sidebar {
+        width: 150px;
+        padding: 15px 10px;
+    }
+
+    .artist-main {
+        padding: 15px;
+    }
+
+    .artist-profile span {
+        display: none;
+    }
+
+    .artist-welcome h1 {
+        font-size: 22px;
+    }
+
+}
+
+/* VELORA ANIMATED LOGO */
+.sidebar .logo span {
+    display: inline-block !important;
+    animation: veloraDance 1.5s ease-in-out infinite !important;
+    transform-origin: center;
+}
+
+@keyframes veloraDance {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+
+    25% {
+        transform: translateY(-10px) rotate(15deg) scale(1.15);
+    }
+
+    50% {
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+
+    75% {
+        transform: translateY(-5px) rotate(-15deg) scale(1.1);
+    }
+
+    100% {
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+}
+
+/* MOBILE NAVIGATION */
+@media (max-width: 480px) {
+
+    .topbar {
+        gap: 10px;
+        margin-bottom: 35px;
+    }
+
+    .search-box {
+        width: auto;
+        flex: 1;
+        min-width: 0;
+        padding: 12px;
+    }
+
+    .user-actions {
+        gap: 10px;
+    }
+
+    .signup-btn {
+        padding: 12px 14px;
+    }
+
+}
+
+/* TABLET RESPONSIVENESS */
+@media (min-width: 481px) and (max-width: 900px) {
+
+    .sidebar {
+        width: 200px;
+        padding: 25px 15px;
+    }
+
+}
