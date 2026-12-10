@@ -244,3 +244,9 @@ VELORA implements several security measures:
 
 
 VELORA – Where Music Becomes an Experience.
+
+## Project Demonstration Video
+
+Watch the VELORA project demonstration video:
+
+[Watch VELORA Demonstration](https://drive.google.com/file/d/16goTiPeCWah6K04MHM6IGJywQmURA5J6/view?usp=sharing)
